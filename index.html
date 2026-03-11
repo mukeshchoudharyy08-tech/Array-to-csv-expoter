@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Array → CSV Exporter</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+
+
+  <header class="site-header">
+    <h1 class="site-title">
+      <span class="title-array">Array</span>
+      <span class="title-arrow">⟶</span>
+      <span class="title-csv">CSV</span>
+    </h1>
+    <p class="site-subtitle">Paste a JSON array. Preview your data. Export a clean .csv file.</p>
+  </header>
+
+
+  <main class="app-layout">
+
+
+    <section class="panel panel-input" aria-labelledby="input-heading">
+      <div class="panel-header">
+        <span class="panel-icon">{ }</span>
+        <h2 id="input-heading" class="panel-title">JSON Input</h2>
+        <button class="btn-ghost" id="btn-load-sample" title="Load sample data">Load sample</button>
+      </div>
+
+      <textarea
+        id="json-input"
+        class="code-area"
+        spellcheck="false"
+        placeholder='[\n  { "name": "Prasad", "age": 24, "city": "Pune" },\n  { "name": "Aman",   "age": 22, "city": "Mumbai" }\n]'
+        aria-label="JSON array input"
+      ></textarea>
+
+      <div class="panel-footer">
+        <span id="row-count" class="meta-badge">— rows</span>
+        <button class="btn-primary" id="btn-generate">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 4h12M2 8h8M2 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Generate CSV
+        </button>
+      </div>
+    </section>
+
+
+    <section class="panel panel-output" aria-labelledby="output-heading">
+      <div class="panel-header">
+        <span class="panel-icon">.csv</span>
+        <h2 id="output-heading" class="panel-title">CSV Preview</h2>
+        <button class="btn-export" id="btn-export" disabled>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M7 1v8M4 6l3 3 3-3M1 10v1a2 2 0 002 2h8a2 2 0 002-2v-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Export CSV
+        </button>
+      </div>
+
+      <!-- table preview -->
+      <div id="table-preview" class="table-wrap" aria-live="polite">
+        <div class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="6" y="8" width="28" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 14h28M14 14v18M6 20h28M6 26h28" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.6"/>
+          </svg>
+          <p>Your table will appear here</p>
+        </div>
+      </div>
+
+      <!-- raw CSV text -->
+      <div class="raw-csv-wrap">
+        <div class="raw-csv-label">
+          <span>RAW CSV</span>
+          <button class="btn-copy" id="btn-copy" title="Copy to clipboard" disabled>Copy</button>
+        </div>
+        <pre id="csv-preview" class="csv-text" aria-live="polite"><code></code></pre>
+      </div>
+    </section>
+
+  </main>
+
+ 
+  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="site-footer">
+    <p> Built by Mukesh Choudhary
+      <a href="">GitHub</a>
+      <a href="https://www.linkedin.com/in/mukesh-choudhary-453565381">LinkedIn</a>
+    </p>
+    <p> All rights reserved © 2026</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
